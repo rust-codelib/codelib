@@ -12,7 +12,7 @@ mod vector;
 
 pub use coefficients::MAX_POLYNOMIAL_BYTES;
 pub use error::LinalgError;
-pub use field::FieldElement;
+pub use field::{EnumerableField, FieldElement};
 pub use field_text::FieldText;
 pub use matrix::{Matrix, RrefResult};
 pub use vector::Vector;

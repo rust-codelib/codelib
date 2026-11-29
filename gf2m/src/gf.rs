@@ -49,6 +49,22 @@ impl<const N: usize, const POLY: u32> Gf<N, POLY> {
         N.trailing_zeros()
     };
 
+    /// Порядок поля.
+    pub const ORDER: u128 = {
+        let _ = Self::M; // проверка параметров типа
+        N as u128
+    };
+
+    /// Элемент с номером `index`, если `index < ORDER`.
+    #[must_use]
+    pub const fn from_index(index: u64) -> Option<Self> {
+        if (index as u128) < Self::ORDER {
+            Some(Self::new(index as u16))
+        } else {
+            None
+        }
+    }
+
     /// Элемент из целого значения. Контракт: `value < N`
     /// (проверяется в debug-сборках).
     #[must_use]
@@ -75,6 +91,12 @@ impl<const N: usize, const POLY: u32> Gf<N, POLY> {
     #[must_use]
     pub const fn value(self) -> u16 {
         self.0
+    }
+
+    /// Номер элемента в диапазоне `0..ORDER`.
+    #[must_use]
+    pub const fn to_index(self) -> u64 {
+        self.value() as u64
     }
 
     /// Нулевой элемент.

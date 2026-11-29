@@ -188,6 +188,16 @@ impl<const P: u32, const M: usize, const POLY: u128> Gf<P, M, POLY> {
         None => 0, // недостижимо: параметры проверены константой CHECK
     };
 
+    /// Элемент с номером `index`, если `index < ORDER`.
+    #[must_use]
+    pub const fn from_index(index: u64) -> Option<Self> {
+        if (index as u128) < Self::ORDER {
+            Some(Self::new(index))
+        } else {
+            None
+        }
+    }
+
     /// Элемент из упакованного целого: базис-P цифры числа —
     /// коэффициенты многочлена. Контракт: `value < ORDER`
     /// (проверяется в debug-сборках).
@@ -286,6 +296,12 @@ impl<const P: u32, const M: usize, const POLY: u128> Gf<P, M, POLY> {
             r = r * (P as u128) + self.0[i] as u128;
         }
         r as u64
+    }
+
+    /// Номер элемента в диапазоне `0..ORDER`.
+    #[must_use]
+    pub const fn to_index(self) -> u64 {
+        self.value()
     }
 
     /// Нулевой элемент.

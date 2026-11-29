@@ -1,0 +1,16 @@
+[package]
+name = "hermite-codes"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Эрмитовы коды над конечными полями"
+
+[dependencies]
+coding-core = { path = "../coding-core", version = "0.1.0" }
+gf-linalg = { path = "../gf-linalg", version = "0.1.0" }
+
+[dev-dependencies]
+gf2m = { path = "../gf2m", version = "1.0.0" }
+gfpm = { path = "../gfpm", version = "1.0.0" }
