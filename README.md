@@ -18,6 +18,19 @@ cargo run -p ldpc-codes --example decode_with_log
 cargo run -p ldpc-codes --example decode_round_trip
 ```
 
+## Двоичные коды Рида–Маллера
+
+Крейт [`rm-codes`](rm-codes/README.md) реализует кодер и мажоритарный декодер Рида для `RM(r, m)`, конфигуратор, наблюдатель и подсчёт битовых ошибок. Поддерживаются `1 <= m <= 12` и `0 <= r <= m`; кодирование несистематическое, декодер работает с жёсткими решениями.
+
+Четыре примера можно запустить из корня workspace:
+
+```sh
+cargo run -p rm-codes --example encode
+cargo run -p rm-codes --example decode_reed
+cargo run -p rm-codes --example decode_with_log
+cargo run -p rm-codes --example round_trip
+```
+
 ## Каскадные регенерирующие коды
 
 Крейт [`cascade-codes`](cascade-codes/README.md) реализует каскадные коды Elyasi–Mohajer ([arXiv:1901.00911](https://arxiv.org/abs/1901.00911)) для распределённого хранения: файл распределяется по `n` узлам, любые `k` узлов восстанавливают его, а отказавший узел точно восстанавливается по `d` помощникам, каждый из которых передаёт `beta` символов. Режим `mu ∈ 1..=k` выбирает точку компромисса от MBR (`mu = 1`) до MSR (`mu = k`). Поддерживаются поля `gf2m` и `gfpm`, байтовые сообщения до 4096 байт, поиск испорченных узлов и журнал событий. [Руководство крейта](cascade-codes/README.md) описывает API, реализацию и ограничения.
