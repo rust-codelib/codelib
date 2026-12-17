@@ -57,6 +57,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
 
 [[package]]
+name = "cascade-codes"
+version = "0.1.0"
+dependencies = [
+ "gf-linalg",
+ "gf2m",
+ "gfpm",
+ "proptest",
+]
+
+[[package]]
 name = "cast"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -119,6 +129,13 @@ name = "clap_lex"
 version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+
+[[package]]
+name = "coding-core"
+version = "0.1.0"
+dependencies = [
+ "gf2m",
+]
 
 [[package]]
 name = "criterion"
@@ -216,6 +233,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
+name = "fountain-codes"
+version = "0.1.0"
+dependencies = [
+ "coding-core",
+ "gf-linalg",
+ "gf2m",
+ "serde_json",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -305,6 +332,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
 
 [[package]]
+name = "hermite-codes"
+version = "0.1.0"
+dependencies = [
+ "coding-core",
+ "gf-linalg",
+ "gf2m",
+ "gfpm",
+]
+
+[[package]]
 name = "is-terminal"
 version = "0.4.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -348,6 +385,7 @@ dependencies = [
  "gf-linalg",
  "gfpm",
  "proptest",
+ "rand",
 ]
 
 [[package]]
@@ -577,6 +615,13 @@ name = "regex-syntax"
 version = "0.8.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+
+[[package]]
+name = "rm-codes"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+]
 
 [[package]]
 name = "rs-codes"
