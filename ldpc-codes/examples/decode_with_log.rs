@@ -1,11 +1,11 @@
-use coding_core::{Decoder, Observer};
 use ldpc_codes::{
-    DecodeEvent, DecodeInput, DecoderConfig, LdpcError, ParityCheckMatrix, SpaDecoder,
+    DecodeEvent, DecodeInput, DecodeObserver, Decoder, DecoderConfig, LdpcError, ParityCheckMatrix,
+    SpaDecoder,
 };
 
 struct StdoutObserver;
 
-impl Observer<DecodeEvent> for StdoutObserver {
+impl DecodeObserver for StdoutObserver {
     fn on_event(&mut self, event: &DecodeEvent) {
         match event {
             DecodeEvent::Started { unsatisfied_checks } => {
@@ -41,18 +41,13 @@ fn main() -> Result<(), LdpcError> {
     let llrs = [2.0, -3.0, 4.0];
     let mut observer = StdoutObserver;
 
-    let candidate = match decoder.decode(
+    let result = decoder.decode(
         DecodeInput {
             llrs: &llrs,
             erasures: &[],
         },
-        &mut observer,
-    )? {
-        coding_core::DecodeOutcome::Candidate(candidate) => candidate,
-        coding_core::DecodeOutcome::NeedMore(reason) => match reason {},
-        coding_core::DecodeOutcome::Stopped(reason) => match reason {},
-    };
-    let result = candidate.value;
+        Some(&mut observer),
+    )?;
 
     println!("Итоговый статус: {:?}", result.status());
     println!("Итоговый синдром: {:?}", result.syndrome());

@@ -1,7 +1,6 @@
-use coding_core::{Decoder, Encoder, NoopObserver};
 use ldpc_codes::{
     bits_to_vector, count_bit_errors, vector_to_bits, Bit, DecodeInput, DecodeStatus,
-    DecoderConfig, LdpcConfigurator, LdpcError, ParityCheckMatrix,
+    DecoderConfig, Encoder, LdpcConfigurator, LdpcError, ParityCheckMatrix,
 };
 
 fn main() -> Result<(), LdpcError> {
@@ -11,20 +10,15 @@ fn main() -> Result<(), LdpcError> {
 
     let checks = ParityCheckMatrix::try_from_rows(3, vec![vec![0, 1], vec![1, 2]])?;
     let mut configured = LdpcConfigurator::build(checks, DecoderConfig::try_new(1, 20.0)?)?;
-    let encoded_word = configured.encode(&message, &mut NoopObserver)?.0;
+    let encoded_word = configured.encoder().encode(&message)?;
     let llrs = [-2.0, 1.0, -3.0];
-    let candidate = match configured.decode(
+    let result = configured.decode(
         DecodeInput {
             llrs: &llrs,
             erasures: &[],
         },
-        &mut NoopObserver,
-    )? {
-        coding_core::DecodeOutcome::Candidate(candidate) => candidate,
-        coding_core::DecodeOutcome::NeedMore(reason) => match reason {},
-        coding_core::DecodeOutcome::Stopped(reason) => match reason {},
-    };
-    let result = candidate.value;
+        None,
+    )?;
 
     println!("Статус декодирования: {:?}", result.status());
     println!("Итоговое слово: {:?}", result.word());
